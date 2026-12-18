@@ -1,0 +1,252 @@
+
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: finserv-container-limits
+  namespace: dev-payments
+spec:
+  limits:
+    - type: Container
+      default:
+        cpu: "200m"
+        memory: "128Mi"
+      defaultRequest:
+        cpu: "50m"
+        memory: "64Mi"
+      max:
+        cpu: "500m"
+        memory: "256Mi"
+      min:
+        cpu: "25m"
+        memory: "32Mi"
+---
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: finserv-container-limits
+  namespace: dev-risk
+spec:
+  limits:
+    - type: Container
+      default:
+        cpu: "200m"
+        memory: "128Mi"
+      defaultRequest:
+        cpu: "50m"
+        memory: "64Mi"
+      max:
+        cpu: "500m"
+        memory: "256Mi"
+      min:
+        cpu: "25m"
+        memory: "32Mi"
+---
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: finserv-container-limits
+  namespace: dev-customer
+spec:
+  limits:
+    - type: Container
+      default:
+        cpu: "200m"
+        memory: "128Mi"
+      defaultRequest:
+        cpu: "50m"
+        memory: "64Mi"
+      max:
+        cpu: "500m"
+        memory: "256Mi"
+      min:
+        cpu: "25m"
+        memory: "32Mi"
+---
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: finserv-container-limits
+  namespace: dev-platform
+spec:
+  limits:
+    - type: Container
+      default:
+        cpu: "200m"
+        memory: "128Mi"
+      defaultRequest:
+        cpu: "50m"
+        memory: "64Mi"
+      max:
+        cpu: "500m"
+        memory: "256Mi"
+      min:
+        cpu: "25m"
+        memory: "32Mi"
+---
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: finserv-container-limits
+  namespace: staging-payments
+spec:
+  limits:
+    - type: Container
+      default:
+        cpu: "200m"
+        memory: "128Mi"
+      defaultRequest:
+        cpu: "50m"
+        memory: "64Mi"
+      max:
+        cpu: "500m"
+        memory: "256Mi"
+      min:
+        cpu: "25m"
+        memory: "32Mi"
+---
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: finserv-container-limits
+  namespace: staging-risk
+spec:
+  limits:
+    - type: Container
+      default:
+        cpu: "200m"
+        memory: "128Mi"
+      defaultRequest:
+        cpu: "50m"
+        memory: "64Mi"
+      max:
+        cpu: "500m"
+        memory: "256Mi"
+      min:
+        cpu: "25m"
+        memory: "32Mi"
+---
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: finserv-container-limits
+  namespace: staging-customer
+spec:
+  limits:
+    - type: Container
+      default:
+        cpu: "200m"
+        memory: "128Mi"
+      defaultRequest:
+        cpu: "50m"
+        memory: "64Mi"
+      max:
+        cpu: "500m"
+        memory: "256Mi"
+      min:
+        cpu: "25m"
+        memory: "32Mi"
+---
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: finserv-container-limits
+  namespace: staging-platform
+spec:
+  limits:
+    - type: Container
+      default:
+        cpu: "200m"
+        memory: "128Mi"
+      defaultRequest:
+        cpu: "50m"
+        memory: "64Mi"
+      max:
+        cpu: "500m"
+        memory: "256Mi"
+      min:
+        cpu: "25m"
+        memory: "32Mi"
+---
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: finserv-container-limits
+  namespace: prod-payments
+spec:
+  limits:
+    - type: Container
+      default:
+        cpu: "200m"
+        memory: "128Mi"
+      defaultRequest:
+        cpu: "50m"
+        memory: "64Mi"
+      max:
+        cpu: "500m"
+        memory: "256Mi"
+      min:
+        cpu: "25m"
+        memory: "32Mi"
+---
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: finserv-container-limits
+  namespace: prod-risk
+spec:
+  limits:
+    - type: Container
+      default:
+        cpu: "200m"
+        memory: "128Mi"
+      defaultRequest:
+        cpu: "50m"
+        memory: "64Mi"
+      max:
+        cpu: "500m"
+        memory: "256Mi"
+      min:
+        cpu: "25m"
+        memory: "32Mi"
+---
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: finserv-container-limits
+  namespace: prod-customer
+spec:
+  limits:
+    - type: Container
+      default:
+        cpu: "200m"
+        memory: "128Mi"
+      defaultRequest:
+        cpu: "50m"
+        memory: "64Mi"
+      max:
+        cpu: "500m"
+        memory: "256Mi"
+      min:
+        cpu: "25m"
+        memory: "32Mi"
+---
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: finserv-container-limits
+  namespace: prod-platform
+spec:
+  limits:
+    - type: Container
+      default:
+        cpu: "200m"
+        memory: "128Mi"
+      defaultRequest:
+        cpu: "50m"
+        memory: "64Mi"
+      max:
+        cpu: "500m"
+        memory: "256Mi"
+      min:
+        cpu: "25m"
+        memory: "32Mi"

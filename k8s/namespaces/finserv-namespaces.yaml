@@ -1,0 +1,59 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: dev-payments
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: dev-risk
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: dev-customer
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: dev-platform
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: staging-payments
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: staging-risk
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: staging-customer
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: staging-platform
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: prod-payments
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: prod-risk
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: prod-customer
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: prod-platform
