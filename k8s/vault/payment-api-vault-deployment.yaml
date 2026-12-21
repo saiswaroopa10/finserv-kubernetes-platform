@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payment-api-vault
+  namespace: dev-payments
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: payment-api-vault
+  template:
+    metadata:
+      labels:
+        app: payment-api-vault
+      annotations:
+        vault.hashicorp.com/agent-inject: "true"
+        vault.hashicorp.com/role: "dev-payments-role"
+        vault.hashicorp.com/agent-inject-secret-db-creds: "secret/data/dev-payments/database"
+        vault.hashicorp.com/agent-inject-template-db-creds: |
+          {{- with secret "secret/data/dev-payments/database" -}}
+          Username: {{ .Data.data.username }}
+          Password: {{ .Data.data.password }}
+          {{- end }}
+    spec:
+      serviceAccountName: payment-api-sa
+      containers:
+        - name: payment-api
+          image: nginx:1.27-alpine
+          command: ["/bin/sh", "-c"]
+          args:
+            - "sleep infinity"
