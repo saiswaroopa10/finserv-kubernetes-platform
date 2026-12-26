@@ -1,0 +1,62 @@
+
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: payments-api-v3
+  namespace: dev-payments
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: payments-api-v3
+
+  template:
+    metadata:
+      labels:
+        app: payments-api-v3
+        app-policy: payment-api
+
+    spec:
+      containers:
+        - name: payments-api
+          image: finserv-payments-api:v3
+          imagePullPolicy: IfNotPresent
+
+          ports:
+            - containerPort: 5000
+              name: http
+
+          env:
+            - name: PYTHONDONTWRITEBYTECODE
+              value: "1"
+            - name: PYTHONUNBUFFERED
+              value: "1"
+
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 999
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+            seccompProfile:
+              type: RuntimeDefault
+
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 10
+            periodSeconds: 20
+

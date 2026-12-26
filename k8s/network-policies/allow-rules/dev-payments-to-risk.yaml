@@ -1,14 +1,23 @@
+
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
+
 metadata:
   name: allow-payments-to-risk
   namespace: dev-payments
+
 spec:
   podSelector:
-    matchLabels:
-      app: payment-api
+    matchExpressions:
+      - key: app
+        operator: In
+        values:
+          - payment-api
+          - payments-api-v3
+
   policyTypes:
     - Egress
+
   egress:
     - to:
         - namespaceSelector:
@@ -20,3 +29,4 @@ spec:
       ports:
         - protocol: TCP
           port: 80
+
