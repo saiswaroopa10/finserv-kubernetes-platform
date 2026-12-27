@@ -1,0 +1,12 @@
+injector:
+  affinity: |
+    podAntiAffinity:
+      preferredDuringSchedulingIgnoredDuringExecution:
+        - weight: 100
+          podAffinityTerm:
+            labelSelector:
+              matchLabels:
+                app.kubernetes.io/name: vault-agent-injector
+                app.kubernetes.io/instance: vault
+                component: webhook
+            topologyKey: kubernetes.io/hostname
