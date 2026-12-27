@@ -21,6 +21,10 @@ spec:
           Username: {{ .Data.data.username }}
           Password: {{ .Data.data.password }}
           {{- end }}
+        vault.hashicorp.com/agent-requests-cpu: "25m"
+        vault.hashicorp.com/agent-limits-cpu: "100m"
+        vault.hashicorp.com/agent-requests-mem: "32Mi"
+        vault.hashicorp.com/agent-limits-mem: "64Mi"
     spec:
       serviceAccountName: payment-api-sa
       containers:
@@ -29,3 +33,4 @@ spec:
           command: ["/bin/sh", "-c"]
           args:
             - "sleep infinity"
+
