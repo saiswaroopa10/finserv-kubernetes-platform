@@ -1,1 +1,13 @@
 cosign.key
+
+# Local downloaded tools and chart archives
+/kubectl
+/falco-9.2.2.tgz
+
+# Local vulnerability scan reports
+/trivy-report.json
+/trivy-stable-report.json
+/finserv-payments-*-report.json
+
+# Empty temporary file
+/main
